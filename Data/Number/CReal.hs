@@ -174,7 +174,16 @@ instance Real CReal where
  -- toRational x@(CR x') = x' n % 2^n where n = digitsToBits digits
   toRational _ = error "CReal.toRational"
 instance RealFrac CReal where
-  properFraction x@(CR x') = (fromInteger n, x - fromInteger n) where n = x' 0
+  properFraction x@(CR x') = (fromInteger intPart, x - fromInteger intPart)
+    where
+      intPart' = x' 0
+      fracPart = x - fromInteger intPart'
+      sfp = signum fracPart
+      sx  = signum x
+      op = if sfp > 0 then (+) else (-)
+      intPart = if sx*sfp > 0
+                then intPart'
+                else intPart' `op` 1
 
 instance RealFloat CReal where
   floatRadix _ = error "CReal.floatRadix"
