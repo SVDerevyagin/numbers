@@ -181,7 +181,7 @@ instance RealFrac CReal where
       sfp = signum fracPart
       sx  = signum x
       op = if sfp > 0 then (+) else (-)
-      intPart = if sx*sfp > 0
+      intPart = if sx*sfp >= 0
                 then intPart'
                 else intPart' `op` 1
 
